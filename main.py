@@ -1,13 +1,19 @@
+"""Copy the Dec 5 news image to the make.fun output directory."""
+
 import os
 import shutil
 
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(outdir, exist_ok=True)
-    dst = os.path.join(outdir, "entry.png")
-    shutil.copyfile(src, dst)
+SOURCE_NAME = "entry.png"
+
+
+def run():
+    base = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(base, SOURCE_NAME)
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, SOURCE_NAME)
+    shutil.copyfile(source, target)
+
 
 if __name__ == "__main__":
-    main()
+    run()
